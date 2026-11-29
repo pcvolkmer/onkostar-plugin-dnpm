@@ -20,7 +20,6 @@
 package dev.dnpm.oshelper.atc.services;
 
 import dev.dnpm.oshelper.atc.AgentCode;
-import dev.dnpm.oshelper.atc.AtcCode;
 import dev.dnpm.oshelper.atc.UnregisteredCode;
 import java.util.List;
 import java.util.Optional;
@@ -70,9 +69,6 @@ public class OnkostarAgentCodeService implements AgentCodeService {
           var code = resultSet.getString("code");
           var shortdesc = resultSet.getString("shortdesc");
           var synonyms = resultSet.getString("synonyms");
-          if (AtcCode.isAtcCode(code)) {
-            return new AtcCode(code, shortdesc);
-          }
           return new UnregisteredCode(code, shortdesc, synonyms);
         });
   }
@@ -101,9 +97,6 @@ public class OnkostarAgentCodeService implements AgentCodeService {
               var c = resultSet.getString("code");
               var shortdesc = resultSet.getString("shortdesc");
               var synonyms = resultSet.getString("synonyms");
-              if (AtcCode.isAtcCode(c)) {
-                return new AtcCode(c, shortdesc);
-              }
               return new UnregisteredCode(c, shortdesc, synonyms);
             });
 
