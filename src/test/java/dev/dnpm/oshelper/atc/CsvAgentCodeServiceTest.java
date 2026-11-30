@@ -40,6 +40,18 @@ class CsvAgentCodeServiceTest {
   }
 
   @ParameterizedTest
+  @ValueSource(strings = {"L01AA", "L01AA01"})
+  void shouldReturnAtcCode(String code) {
+    var actual = agentCodeService.getAgentCode(code);
+    assertThat(actual)
+        .satisfies(
+            atcCode -> {
+              assertThat(atcCode.isPresent()).isTrue();
+              assertThat(atcCode.get()).isInstanceOf(AtcCode.class);
+            });
+  }
+
+  @ParameterizedTest
   @ValueSource(strings = {"L", "L01", "L01E"})
   void shouldNotReturnIgnoredAtcCodeLevels(String code) {
     var actual = agentCodeService.getAgentCode(code);

@@ -21,6 +21,7 @@ package dev.dnpm.oshelper.atc.services;
 
 import dev.dnpm.oshelper.atc.AgentCode;
 import dev.dnpm.oshelper.atc.AtcCode;
+import dev.dnpm.oshelper.atc.UnregisteredCode;
 import dev.dnpm.oshelper.exceptions.FileParsingException;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -111,7 +112,7 @@ public class CsvAgentCodeService implements AgentCodeService {
         if (row.isMapped(ATC_VERSION_COLUMN)) {
           result.add(new AtcCode(atcCode, row.get(ATC_NAME_COLUMN), row.get(ATC_VERSION_COLUMN)));
         } else {
-          result.add(new AtcCode(atcCode, row.get(ATC_NAME_COLUMN)));
+          result.add(new UnregisteredCode(atcCode, row.get(ATC_NAME_COLUMN)));
         }
       }
       return result;
